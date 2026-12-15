@@ -1257,7 +1257,7 @@ function App() {
 
             <div className="contact-detail">
               <h3>Email</h3>
-              <p>Email address to be confirmed</p>
+              <p>zqcosmetics@gmail.com</p>
             </div>
           </div>
         </section>
