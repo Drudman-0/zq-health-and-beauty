@@ -1,0 +1,500 @@
+
+.zq-account-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.65);
+  overflow-y: auto;
+}
+
+.zq-account-panel {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 45px 38px;
+  background: var(--white);
+  color: var(--black);
+  border-radius: 5px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+}
+
+.zq-account-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  border: none;
+  background: transparent;
+  color: var(--black);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.zq-account-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.zq-account-heading h2 {
+  margin: 12px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.zq-account-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.zq-account-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 24px;
+}
+
+.zq-account-tabs button {
+  padding: 13px 5px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.zq-account-tabs button.active {
+  border-bottom-color: var(--red);
+  color: var(--black);
+  font-weight: 600;
+}
+
+.zq-account-form {
+  display: grid;
+  gap: 17px;
+}
+
+.zq-account-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--black);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.zq-account-form input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #deded8;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--black);
+  font: inherit;
+  font-size: 13px;
+}
+
+.zq-account-form input:focus {
+  outline: none;
+  border-color: var(--red);
+}
+
+.zq-account-hint,
+.zq-account-switch {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.zq-account-submit {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 3px;
+  background: var(--black);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.zq-account-submit:hover {
+  background: var(--red);
+}
+
+.zq-account-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.zq-account-error,
+.zq-account-success,
+.zq-account-message {
+  padding: 12px;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.zq-account-error {
+  background: #fff0ef;
+  color: #a52b24;
+}
+
+.zq-account-success {
+  background: #edf6ee;
+  color: #28613b;
+}
+
+.zq-account-switch {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.zq-account-switch button {
+  border: none;
+  background: transparent;
+  color: var(--red);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zq-account-profile {
+  text-align: center;
+}
+
+.zq-account-avatar {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+}
+
+.zq-account-profile h3 {
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+.zq-account-profile p,
+.zq-account-status {
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.zq-account-profile .zq-account-submit {
+  margin-top: 20px;
+}
+
+@media (max-width: 520px) {
+  .zq-account-panel {
+    padding: 40px 22px 28px;
+  }
+
+  .zq-account-heading h2 {
+    font-size: 26px;
+  }
+}
+
+
+
+.zq-profile-details {
+  display: grid;
+  gap: 0;
+  margin: 22px 0;
+  border-top: 1px solid #e5e5e5;
+  text-align: left;
+}
+
+.zq-profile-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 2px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.zq-profile-details span {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.zq-profile-details strong {
+  color: var(--black);
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.zq-account-secondary {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid #deded8;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--black);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.zq-account-secondary:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.zq-account-secondary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.zq-account-form h3 {
+  margin: 0 0 5px;
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  font-weight: 500;
+  text-align: center;
+}
+
+
+/* =========================================
+   CUSTOMER DELIVERY ADDRESS BOOK
+========================================= */
+
+.zq-address-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e5e5;
+  text-align: left;
+}
+
+.zq-address-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.zq-address-heading h3 {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.zq-address-heading p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.zq-address-add {
+  flex-shrink: 0;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 3px;
+  background: var(--black);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zq-address-add:hover {
+  background: var(--red);
+}
+
+.zq-address-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 25px 15px;
+  border: 1px dashed #deded8;
+  border-radius: 3px;
+  text-align: center;
+}
+
+.zq-address-empty-icon {
+  font-size: 30px;
+  color: var(--muted);
+}
+
+.zq-address-empty strong {
+  font-size: 13px;
+}
+
+.zq-address-empty p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.zq-address-list {
+  display: grid;
+  gap: 14px;
+}
+
+.zq-address-card {
+  padding: 17px;
+  border: 1px solid #e5e5e5;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.zq-address-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eeeeea;
+}
+
+.zq-address-card-heading > strong {
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.zq-address-default {
+  padding: 5px 9px;
+  border-radius: 2px;
+  background: #edf6ee;
+  color: #28613b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.zq-address-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.zq-address-card-details > strong {
+  color: var(--black);
+  font-size: 13px;
+}
+
+.zq-address-card-details p {
+  margin: 5px 0 0;
+  font-size: 11px;
+}
+
+.zq-address-card-details p strong {
+  color: var(--black);
+}
+
+.zq-address-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #eeeeea;
+}
+
+.zq-address-actions button {
+  padding: 8px 10px;
+  border: 1px solid #deded8;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--black);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zq-address-actions button:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.zq-address-actions .zq-address-delete {
+  color: #a52b24;
+}
+
+.zq-address-actions button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.zq-address-form {
+  margin-top: 22px;
+  padding: 20px 15px;
+  border: 1px solid #e5e5e5;
+  border-radius: 3px;
+  text-align: left;
+}
+
+.zq-address-form h3 {
+  margin-bottom: 8px;
+}
+
+.zq-address-form select,
+.zq-address-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #deded8;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--black);
+  font: inherit;
+  font-size: 13px;
+}
+
+.zq-address-form select:focus,
+.zq-address-form textarea:focus {
+  outline: none;
+  border-color: var(--red);
+}
+
+.zq-address-form textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+@media (max-width: 520px) {
+  .zq-address-heading {
+    align-items: flex-start;
+  }
+
+  .zq-address-card {
+    padding: 13px;
+  }
+
+  .zq-address-actions button {
+    flex: 1 1 auto;
+  }
+}
