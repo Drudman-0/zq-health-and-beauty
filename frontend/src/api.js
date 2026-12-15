@@ -1,5 +1,7 @@
 
-const API_BASE_URL = '/api'
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || '/api'
+).replace(/\/+$/, '')
 
 async function apiRequest(endpoint) {
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
