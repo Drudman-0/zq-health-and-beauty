@@ -1,4 +1,6 @@
 
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -30,19 +32,29 @@ app = FastAPI(
 )
 
 
+# Configure allowed frontend origins.
+cors_origins = os.getenv(
+    "CORS_ORIGINS",
+    "http://localhost:5173",
+)
+
+allowed_origins = [
+    origin.strip().rstrip("/")
+    for origin in cors_origins.split(",")
+    if origin.strip()
+]
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
-# =====================================================
-# REGISTER APPLICATION ROUTES
-# =====================================================
-
+# Register application routes.
 app.include_router(auth_router)
 app.include_router(customer_addresses_router)
 app.include_router(catalog_router)
@@ -55,9 +67,6 @@ app.include_router(purchase_orders_router)
 app.include_router(payments_router)
 app.include_router(yoco_router)
 
-# =====================================================
-# HEALTH
-# =====================================================
 
 @app.get("/")
 def home():
