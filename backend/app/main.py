@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
-from app.database import engine, DB_NAME
+from app.database import engine
 from app.routes.auth import router as auth_router
 from app.routes.catalog import (
     router as catalog_router,
@@ -95,7 +95,7 @@ def database_health():
         return {
             "status": "healthy",
             "database": "PostgreSQL",
-            "database_name": DB_NAME,
+            "database_name": engine.url.database,
             "connection": "successful",
         }
 
