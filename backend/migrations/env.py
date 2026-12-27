@@ -19,9 +19,7 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 # Supply the database URL from backend/.env.
-database_url = DATABASE_URL.render_as_string(
-    hide_password=False
-)
+database_url = DATABASE_URL
 
 # Escape percent signs for ConfigParser.
 config.set_main_option(
